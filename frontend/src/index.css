@@ -1,0 +1,523 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+/* ===== SIDEBAR LAYOUT FIXES ===== */
+
+/* Ensure sidebar is always visible on desktop */
+@media (min-width: 1024px) {
+  .sidebar-desktop {
+    @apply block !important;
+    transform: translateX(0) !important;
+  }
+  
+  /* Main content margin adjustment */
+  .main-content-with-sidebar {
+    @apply ml-64 transition-all duration-300;
+  }
+  
+  .main-content-with-sidebar-collapsed {
+    @apply ml-20 transition-all duration-300;
+  }
+}
+
+/* Mobile sidebar styles */
+.sidebar-mobile-open {
+  @apply block lg:hidden;
+  transform: translateX(0) !important;
+}
+
+.sidebar-mobile-closed {
+  @apply hidden lg:block;
+}
+
+/* Fix for the main content area */
+.main-content {
+  @apply flex-1 flex flex-col overflow-hidden transition-all duration-300;
+}
+
+/* Ensure content doesn't get hidden behind sidebar */
+.content-wrapper {
+  @apply flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900;
+}
+
+/* Fix for the container padding */
+.content-container {
+  @apply container mx-auto px-4 sm:px-6 lg:px-8 py-6;
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+
+/* Tablet styles */
+@media (max-width: 1023px) {
+  .main-content {
+    @apply ml-0 !important;
+  }
+  
+  .sidebar-overlay {
+    @apply fixed inset-0 bg-black/50 z-40;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 640px) {
+  .content-container {
+    @apply px-4 py-4;
+  }
+  
+  .stat-card {
+    @apply p-4;
+  }
+  
+  .stat-card h3 {
+    @apply text-lg;
+  }
+  
+  .stat-card .value {
+    @apply text-2xl;
+  }
+}
+
+/* ===== SIDEBAR TRANSITIONS ===== */
+
+.sidebar-transition {
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.sidebar-collapsed {
+  width: 80px;
+}
+
+.sidebar-expanded {
+  width: 256px;
+}
+
+/* ===== DASHBOARD GRID FIXES ===== */
+
+/* Ensure stats grid is responsive */
+.dashboard-stats-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8;
+}
+
+/* Chart containers */
+.chart-container {
+  @apply bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 shadow-lg;
+  min-height: 300px;
+}
+
+/* Recent orders table responsive */
+.recent-orders-table {
+  @apply w-full;
+}
+
+.recent-orders-table th {
+  @apply px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider;
+}
+
+.recent-orders-table td {
+  @apply px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white;
+}
+
+/* Mobile table scroll */
+@media (max-width: 640px) {
+  .recent-orders-container {
+    @apply -mx-4 px-4 overflow-x-auto;
+  }
+  
+  .recent-orders-table {
+    @apply min-w-[600px];
+  }
+}
+
+/* ===== ANIMATION FIXES ===== */
+
+/* Ensure animations don't cause layout shifts */
+.animate-in {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* ===== DARK MODE SPECIFIC FIXES ===== */
+
+.dark .chart-container {
+  @apply bg-gray-800 border border-gray-700;
+}
+
+.dark .recent-orders-table tbody tr:hover {
+  @apply bg-gray-700/50;
+}
+
+.dark .stat-card {
+  @apply border border-gray-700/50;
+}
+
+/* ===== LOADING STATES FIXES ===== */
+
+/* Ensure loading spinner is centered */
+.loading-container {
+  @apply flex items-center justify-center min-h-[60vh];
+}
+
+/* Skeleton loading animation */
+.skeleton-loading {
+  @apply animate-pulse bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 
+         dark:from-gray-700 dark:via-gray-600 dark:to-gray-700;
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ===== UTILITY CLASSES FOR DASHBOARD ===== */
+
+/* Text truncation with ellipsis */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Gradient backgrounds for cards */
+.bg-gradient-blue {
+  @apply bg-gradient-to-br from-blue-500 to-blue-600;
+}
+
+.bg-gradient-purple {
+  @apply bg-gradient-to-br from-purple-500 to-purple-600;
+}
+
+.bg-gradient-green {
+  @apply bg-gradient-to-br from-green-500 to-green-600;
+}
+
+.bg-gradient-yellow {
+  @apply bg-gradient-to-br from-yellow-500 to-yellow-600;
+}
+
+.bg-gradient-red {
+  @apply bg-gradient-to-br from-red-500 to-red-600;
+}
+
+.bg-gradient-indigo {
+  @apply bg-gradient-to-br from-indigo-500 to-indigo-600;
+}
+
+.bg-gradient-pink {
+  @apply bg-gradient-to-br from-pink-500 to-pink-600;
+}
+
+.bg-gradient-orange {
+  @apply bg-gradient-to-br from-orange-500 to-orange-600;
+}
+
+/* Hover effects for cards */
+.card-hover-effect {
+  @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+}
+
+/* Status indicators */
+.status-indicator {
+  @apply inline-block w-2 h-2 rounded-full mr-2;
+}
+
+.status-online {
+  @apply bg-green-500 animate-pulse;
+}
+
+.status-offline {
+  @apply bg-gray-400;
+}
+
+.status-away {
+  @apply bg-yellow-500;
+}
+
+.status-busy {
+  @apply bg-red-500;
+}
+
+/* ===== PRINT STYLES FOR DASHBOARD ===== */
+
+@media print {
+  .sidebar,
+  .navbar,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+  
+  .main-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .chart-container {
+    page-break-inside: avoid;
+  }
+  
+  .recent-orders-table {
+    font-size: 10pt;
+  }
+}
+
+/* ===== CUSTOM SCROLLBAR FOR DASHBOARD ===== */
+
+.dashboard-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+.dashboard-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* ===== CHART CUSTOMIZATIONS ===== */
+
+.recharts-default-tooltip {
+  @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg !important;
+}
+
+.recharts-tooltip-label {
+  @apply text-gray-700 dark:text-gray-300 font-medium !important;
+}
+
+.recharts-tooltip-item {
+  @apply text-gray-600 dark:text-gray-400 !important;
+}
+
+.recharts-legend-item-text {
+  @apply text-gray-700 dark:text-gray-300 !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  @apply stroke-gray-200 dark:stroke-gray-700;
+}
+
+.recharts-xAxis .recharts-cartesian-axis-tick-value tspan,
+.recharts-yAxis .recharts-cartesian-axis-tick-value tspan {
+  @apply fill-gray-600 dark:fill-gray-400 text-xs;
+}
+
+/* ===== RESPONSIVE FONT SIZES ===== */
+
+@screen sm {
+  .text-responsive-sm {
+    font-size: 0.875rem;
+  }
+  .text-responsive-base {
+    font-size: 1rem;
+  }
+  .text-responsive-lg {
+    font-size: 1.125rem;
+  }
+  .text-responsive-xl {
+    font-size: 1.25rem;
+  }
+  .text-responsive-2xl {
+    font-size: 1.5rem;
+  }
+  .text-responsive-3xl {
+    font-size: 1.875rem;
+  }
+  .text-responsive-4xl {
+    font-size: 2.25rem;
+  }
+}
+
+@screen md {
+  .md\:text-responsive-sm {
+    font-size: 0.875rem;
+  }
+  .md\:text-responsive-base {
+    font-size: 1rem;
+  }
+  .md\:text-responsive-lg {
+    font-size: 1.125rem;
+  }
+  .md\:text-responsive-xl {
+    font-size: 1.25rem;
+  }
+  .md\:text-responsive-2xl {
+    font-size: 1.5rem;
+  }
+  .md\:text-responsive-3xl {
+    font-size: 1.875rem;
+  }
+  .md\:text-responsive-4xl {
+    font-size: 2.25rem;
+  }
+}
+
+@screen lg {
+  .lg\:text-responsive-sm {
+    font-size: 0.875rem;
+  }
+  .lg\:text-responsive-base {
+    font-size: 1rem;
+  }
+  .lg\:text-responsive-lg {
+    font-size: 1.125rem;
+  }
+  .lg\:text-responsive-xl {
+    font-size: 1.25rem;
+  }
+  .lg\:text-responsive-2xl {
+    font-size: 1.5rem;
+  }
+  .lg\:text-responsive-3xl {
+    font-size: 1.875rem;
+  }
+  .lg\:text-responsive-4xl {
+    font-size: 2.25rem;
+  }
+}
+
+/* ===== SAFE AREA INSETS FOR MOBILE DEVICES ===== */
+
+@supports (padding: max(0px)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-left {
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  .safe-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* ===== FOCUS VISIBLE UTILITY ===== */
+
+.focus-visible\:ring:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2;
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+
+@media (prefers-contrast: high) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-success,
+  .btn-warning {
+    @apply border-2 border-current;
+  }
+  
+  .stat-card {
+    @apply border-2 border-white;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* Sidebar transitions */
+.sidebar-transition {
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Ensure main content adjusts for sidebar */
+@media (min-width: 1024px) {
+  .lg\:ml-64 {
+    margin-left: 16rem;
+  }
+  
+  .lg\:ml-20 {
+    margin-left: 5rem;
+  }
+}
+
+/* Fix for mobile */
+@media (max-width: 1023px) {
+  .fixed.left-0.top-0 {
+    transform: translateX(-100%);
+  }
+  
+  .fixed.left-0.top-0.translate-x-0 {
+    transform: translateX(0);
+  }
+}
